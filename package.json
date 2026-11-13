@@ -1,0 +1,14 @@
+{
+  "name": "fight-card-predictor",
+  "version": "1.0.0",
+  "description": "Stat-driven predictions for UFC 334 and UFC Fight Night (Vegas 124), broken down by card segment and by angle.",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/model.test.js",
+    "picks": "node cli.js ufc334 --angles",
+    "picks:vegas124": "node cli.js vegas124 --angles",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
