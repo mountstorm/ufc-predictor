@@ -1,5 +1,7 @@
 # Fight Card Predictor: UFC 334 and UFC Fight Night (Vegas 124)
 
+**Live: [fight-card-predictor.vercel.app](https://fight-card-predictor.vercel.app)**
+
 Predictions for two cards, built only from the fighters' recorded results and measurables. Each card is broken down by segment (main card, prelims, early prelims) and each fight by angle.
 
 | Event | Date | Venue | Bouts modelled |
@@ -17,7 +19,8 @@ No install and no build step. The only requirement is Node 18 or newer, and that
 
 ```bash
 # 1. Web app: just open the file in a browser
-open index.html            # macOS
+open index.html            # macOS: overview with charts
+open app.html              # full model, every angle
 xdg-open index.html        # Linux
 start index.html           # Windows
 
@@ -38,6 +41,15 @@ npm test        # or: node --test tests/model.test.js
 ```
 
 ## What's in the app
+
+**Overview (`index.html`):** the headline numbers and two charts for each event.
+- For a graded card: correct picks plotted against the market favourite and the model's expected total, fight by fight.
+- For an upcoming card: the chance each fight ends in a finish.
+- Both: model vs market win chance for every pick.
+- A card for each fight showing both sides' chances, the market line and the result.
+- Light and dark themes.
+
+**Full model (`app.html`):**
 
 **For each card segment (Full card / Main Card / Prelims / Early Prelims):**
 - Tiles showing expected correct picks, expected finishes, the chance that *every* pick hits, and how often the model agrees with the betting favourite.
@@ -222,7 +234,10 @@ Each one is noted in that fighter's `notes`.
 ## Project layout
 
 ```
-index.html          web app shell
+index.html          overview page (charts, fight cards)
+css/home.css        overview styles (light + dark)
+js/home.js          overview charts and cards
+app.html            full model web app
 css/styles.css      styles (light + dark)
 js/model.js         prediction engine (browser + Node, no dependencies)
 js/app.js           web UI
