@@ -27,40 +27,54 @@
         prelims: { label: 'Prelims', time: '7:00 PM ET' },
         early: { label: 'Early Prelims', time: '5:00 PM ET' }
       },
-      orderNote: 'Main card order is confirmed by multiple outlets. The prelim / early-prelim split was still shifting on Nov 5, so treat those two groups as provisional.',
+      orderNote: 'Running order as fought on Nov 14, 2026 (Wikipedia / UFCalendar). Main card and prelims ran as listed; on the early prelims Gordon vs. Costa opened the card and Díaz vs. Heili (slot 12, not modelled) ran between Chiasson vs. Mesquita and Elder vs. Sanches.',
       changes: [
         'Donte Johnson vs. Baisangur Susurkaev → Susurkaev withdrew; César Almeida stepped in.',
         'Nazim Sadykhov vs. Jefferson Nascimento → cancelled (Nascimento out; Sadykhov declined a replacement because of injuries).',
-        'Adrian Yañez vs. Juan Díaz → cancelled (Yañez withdrew, hospitalised). No replacement for Díaz announced.',
+        'Adrian Yañez vs. Juan Díaz → Yañez withdrew (hospitalised). Alateng Heili replaced him after the Nov 5 data freeze. Not modelled (Díaz won by UD at a 136.4 lb catchweight after missing weight).',
+        'Weigh-ins: Terrance McKinney came in at 160.2 lb (4.2 over) and Miller vs. McKinney went ahead at catchweight. Almeida vs. Johnson was a 190 lb catchweight. Neither was known when the picks were made.',
         'Added Oct 27: Evan Elder vs. Samuel Sanches and Jared Gordon vs. Melquizael Costa (both lightweight).'
       ],
       bouts: [
         { id: 'gane-hokit', a: 'gane', b: 'hokit', division: 'HW', rounds: 5, title: true, segment: 'main', order: 1,
-          odds: { a: -243, b: 203, src: 'BetOnline via Sherdog', asOf: '2026-11' }, note: 'Undisputed heavyweight title' },
+          odds: { a: -243, b: 203, src: 'BetOnline via Sherdog', asOf: '2026-11' }, note: 'Undisputed heavyweight title',
+          result: { winner: 'a', method: 'DEC', round: 5 } },
         { id: 'harrison-nunes', a: 'harrison', b: 'nunes', division: 'WBW', rounds: 5, title: true, segment: 'main', order: 2,
-          odds: { a: -190, b: 161, src: 'BetOnline via Sherdog', asOf: '2026-11' }, note: "Women's bantamweight title; former ATT teammates" },
+          odds: { a: -190, b: 161, src: 'BetOnline via Sherdog', asOf: '2026-11' }, note: "Women's bantamweight title; former ATT teammates",
+          result: { winner: 'a', method: 'SUB', round: 4 } },
         { id: 'borralho-belgaroui', a: 'borralho', b: 'belgaroui', division: 'MW', rounds: 3, segment: 'main', order: 3,
-          odds: { a: -120, b: 103, src: 'BetOnline via Gambling911', asOf: '2026-11' } },
+          odds: { a: -120, b: 103, src: 'BetOnline via Gambling911', asOf: '2026-11' },
+          result: { winner: 'a', method: 'DEC', round: 3 } },
         { id: 'medic-holland', a: 'medic', b: 'holland', division: 'WW', rounds: 3, segment: 'main', order: 4,
-          odds: { a: -165, b: 140, src: 'BetOnline via Sherdog', asOf: '2026-11' } },
+          odds: { a: -165, b: 140, src: 'BetOnline via Sherdog', asOf: '2026-11' },
+          result: { winner: 'draw', method: 'DEC', round: 3 } },
         { id: 'hasan-gurule', a: 'hasan', b: 'gurule', division: 'FLW', rounds: 3, segment: 'main', order: 5,
-          odds: { a: -950, b: 650, src: 'BetOnline via Sherdog', asOf: '2026-11' } },
+          odds: { a: -950, b: 650, src: 'BetOnline via Sherdog', asOf: '2026-11' },
+          result: { winner: 'b', method: 'DEC', round: 3 } },
 
         { id: 'thompson-radtke', a: 'thompson', b: 'radtke', division: 'WW', rounds: 3, segment: 'prelims', order: 6,
-          odds: { a: -122, b: 117, src: 'Polymarket via BestFightOdds', asOf: '2026-11' }, note: "Wonderboy's retirement fight" },
+          odds: { a: -122, b: 117, src: 'Polymarket via BestFightOdds', asOf: '2026-11' }, note: "Wonderboy's retirement fight",
+          result: { winner: 'a', method: 'KO', round: 3 } },
         { id: 'dober-duncan', a: 'dober', b: 'duncan', division: 'LW', rounds: 3, segment: 'prelims', order: 7,
-          odds: { a: 149, b: -175, src: 'AgentMMA line move', asOf: '2026-11' } },
+          odds: { a: 149, b: -175, src: 'AgentMMA line move', asOf: '2026-11' },
+          result: { winner: 'b', method: 'DEC', round: 3 } },
         { id: 'miller-mckinney', a: 'miller', b: 'mckinney', division: 'LW', rounds: 3, segment: 'prelims', order: 8,
-          odds: { a: 180, b: -222, src: 'Scores24 (decimal 2.80 / 1.45)', asOf: '2026-11' } },
+          odds: { a: 180, b: -222, src: 'Scores24 (decimal 2.80 / 1.45)', asOf: '2026-11' },
+          result: { winner: 'b', method: 'KO', round: 1 } },
         { id: 'johnson-almeida', a: 'djohnson', b: 'almeida', division: 'MW', rounds: 3, segment: 'prelims', order: 9,
-          odds: null },
+          odds: null,
+          result: { winner: 'b', method: 'KO', round: 1 } },
 
-        { id: 'chiasson-mesquita', a: 'chiasson', b: 'mesquita', division: 'WBW', rounds: 3, segment: 'early', order: 10,
-          odds: { a: 170, b: -208, src: 'Scores24 (decimal 2.70 / 1.48)', asOf: '2026-11' } },
-        { id: 'gordon-costa', a: 'gordon', b: 'mcosta', division: 'LW', rounds: 3, segment: 'early', order: 11,
-          odds: null },
-        { id: 'elder-sanches', a: 'elder', b: 'sanches', division: 'LW', rounds: 3, segment: 'early', order: 12,
-          odds: null }
+        { id: 'gordon-costa', a: 'gordon', b: 'mcosta', division: 'LW', rounds: 3, segment: 'early', order: 10,
+          odds: null,
+          result: { winner: 'b', method: 'DEC', round: 3 } },
+        { id: 'chiasson-mesquita', a: 'chiasson', b: 'mesquita', division: 'WBW', rounds: 3, segment: 'early', order: 11,
+          odds: { a: 170, b: -208, src: 'Scores24 (decimal 2.70 / 1.48)', asOf: '2026-11' },
+          result: { winner: 'b', method: 'SUB', round: 1 } },
+        // order 12: Juan Díaz vs. Alateng Heili (not modelled)
+        { id: 'elder-sanches', a: 'elder', b: 'sanches', division: 'LW', rounds: 3, segment: 'early', order: 13,
+          odds: null,
+          result: { winner: 'a', method: 'DEC', round: 3 } }
       ],
       sources: [
         ['Yahoo Sports - UFC 334 full fight card', 'https://sports.yahoo.com/articles/ufc-334-full-fight-card-170000328.html'],
@@ -80,7 +94,10 @@
         ['Cageside Press - Radtke def. Prado', 'https://cagesidepress.com/2026/04/11/charles-radtke-survives-eye-poke-choke-claims-victory-over-francisco-prado-at-ufc-327/'],
         ['MMA Sucka - Medić KOs Rodriguez', 'https://mmasucka.com/news/uros-medic-makes-quick-work-of-daniel-rodriguez-saturday-night/'],
         ['Cageside Press - Mesquita subs Mullins', 'https://cagesidepress.com/2026/06/20/ufc-vegas-119-bia-mesquita-overcomes-early-adversity-subs-melissa-mullins/'],
-        ['Cageside Press - Pinas KOs Almeida', 'https://cagesidepress.com/2026/07/11/damian-pinas-flattens-almeida-with-devastating-ko-at-ufc-329/']
+        ['Cageside Press - Pinas KOs Almeida', 'https://cagesidepress.com/2026/07/11/damian-pinas-flattens-almeida-with-devastating-ko-at-ufc-329/'],
+        ['Wikipedia - UFC 334 (results)', 'https://en.wikipedia.org/wiki/UFC_334'],
+        ['UFCalendar - UFC 334 results & scorecards', 'https://www.ufcalendar.com/events/ufc-2026-11-15'],
+        ['ESPN - UFC 334 results', 'https://www.espn.com/mma/story/_/id/50444358/ufc-334-live-results-analysis-ciryl-gane-josh-hokit']
       ]
     },
     {

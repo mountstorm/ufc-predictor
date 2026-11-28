@@ -23,6 +23,9 @@
   const short = (name) => FAMILY_FIRST[name] || name.split(' ').slice(-1)[0];
 
   const isGraded = (e) => e.bouts.some((b) => b.result);
+  const isDecided = (r) => r.winner === 'a' || r.winner === 'b';
+  const NO_WINNER = { draw: 'Draw', nc: 'No contest' };
+  const hitLabel = (x) => x.hit == null ? (x.r ? NO_WINNER[x.r.winner] : '') : x.hit ? 'Hit' : 'Miss';
   const results = (e) => Object.fromEntries(e.bouts.filter((b) => b.result).map((b) => [b.id, b.result]));
 
   const state = {
@@ -54,11 +57,14 @@
       return {
         p, r, pickName,
         mktPick,
-        hit: r ? r.winner === p.pick.who : null,
-        winnerName: r ? (r.winner === 'a' ? p.A.name : p.B.name) : null
+        // a draw or no contest is neither a hit nor a miss (the scorecard skips it too)
+        hit: r && isDecided(r) ? r.winner === p.pick.who : null,
+        winnerName: r ? (r.winner === 'a' ? p.A.name : r.winner === 'b' ? p.B.name : NO_WINNER[r.winner]) : null
       };
     });
-    return { event, preds, rows, sc };
+    // expected hits over the fights that were actually graded (draws / no contests excluded)
+    const expGraded = rows.filter((x) => x.hit != null).reduce((t, x) => t + x.p.pick.p, 0);
+    return { event, preds, rows, sc, expGraded };
   }
 
   /* ---------------- render ---------------- */
@@ -88,6 +94,7 @@
     const date = M.parseDate(e.date).date;
     const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
     const expHits = D.preds.reduce((s, p) => s + p.pick.p, 0);
+    const expGraded = D.expGraded;
     const expFin = D.preds.reduce((s, p) => s + p.pFinish, 0);
     const kicker = '<div class="kicker">' + h(e.name) + ' <span class="badge ' + (D.sc ? 'graded' : 'upcoming') + '">' +
       (D.sc ? '● Graded' : 'Upcoming · ' + dateStr) + '</span></div>';
@@ -99,7 +106,7 @@
         '<h1 class="num">' + sc.modelHits + '<span class="of">/' + sc.graded + '</span></h1>' +
         '<p class="lede">picks landed on ' + h(dateStr) + '. The betting favourite went <b>' + sc.marketHits + '/' + sc.marketN + '</b>.</p>' +
         '<div class="tiles">' +
-          tile('Hit rate', pct(sc.modelAccuracy), 'model expected ' + pct(expHits / sc.graded)) +
+          tile('Hit rate', pct(sc.modelAccuracy), 'model expected ' + pct(expGraded / sc.graded)) +
           tile('Brier score', sc.brierModel.toFixed(3), 'market ' + sc.brierMarket.toFixed(3) + ' · lower is better') +
           tile('Finishes', fin + ' <small>/ ' + expFin.toFixed(1) + ' exp.</small>', 'actual vs expected') +
           tile('Method right', sc.methodHits + ' <small>/ ' + sc.graded + '</small>', 'winner and how it ended') +
@@ -126,14 +133,14 @@
   const tile = (l, v, s) => '<div class="tile"><div class="lbl">' + l + '</div><div class="val num">' + v + '</div><div class="sub">' + s + '</div></div>';
 
   function lineCard(D) {
-    const sc = D.sc;
+    const sc = D.sc, expGraded = D.expGraded;
     const table = D.rows.map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + h(short(x.p.A.name)) + ' vs ' + h(short(x.p.B.name)) +
-      '</td><td>' + h(short(x.pickName)) + ' ' + pct(x.p.pick.p) + '</td><td>' + h(short(x.winnerName)) + '</td><td>' + (x.hit ? 'Hit' : 'Miss') + '</td></tr>').join('');
+      '</td><td>' + h(short(x.pickName)) + ' ' + pct(x.p.pick.p) + '</td><td>' + h(short(x.winnerName)) + '</td><td>' + hitLabel(x) + '</td></tr>').join('');
     return '<div class="card">' +
       '<div class="card-h"><div><h2>Running score</h2><p>Correct picks, fight by fight, in the order they ran</p></div>' +
       '<div class="legend"><span><i class="key" style="background:var(--s-model)"></i>Model</span><span><i class="key" style="background:var(--s-market)"></i>Betting favourite</span><span><i class="key dash"></i>Expected</span></div></div>' +
-      '<div class="big-read"><span class="v num">' + sc.modelHits + '</span><span class="d">correct · ' + (sc.modelHits - D.preds.reduce((s, p) => s + p.pick.p, 0) >= 0 ? '+' : '') +
-      (sc.modelHits - D.preds.reduce((s, p) => s + p.pick.p, 0)).toFixed(1) + ' vs expected</span></div>' +
+      '<div class="big-read"><span class="v num">' + sc.modelHits + '</span><span class="d">correct · ' + (sc.modelHits - expGraded >= 0 ? '+' : '') +
+      (sc.modelHits - expGraded).toFixed(1) + ' vs expected</span></div>' +
       '<div class="chart" id="lineChart"></div>' +
       '<details class="table-view"><summary>View as table</summary><div class="table-scroll"><table><thead><tr><th>#</th><th>Fight</th><th>Pick</th><th>Winner</th><th></th></tr></thead><tbody>' + table + '</tbody></table></div></details>' +
       '</div>';
@@ -141,7 +148,7 @@
 
   function dumbbellCard(D) {
     const table = D.rows.map((x) => '<tr><td>' + h(x.pickName) + '</td><td>' + pct(x.p.pick.p) + '</td><td>' + (x.mktPick == null ? '-' : pct(x.mktPick)) + '</td>' +
-      (D.sc ? '<td>' + (x.hit ? 'Hit' : 'Miss') + '</td>' : '') + '</tr>').join('');
+      (D.sc ? '<td>' + hitLabel(x) + '</td>' : '') + '</tr>').join('');
     return '<div class="card">' +
       '<div class="card-h"><div><h2>Model vs market</h2><p>Win chance each side gives the model\'s pick</p></div>' +
       '<div class="legend"><span><i class="key dot" style="background:var(--s-model)"></i>Model</span><span><i class="key dot" style="background:var(--s-market)"></i>Market</span></div></div>' +
@@ -176,14 +183,15 @@
     const seg = D.event.segments[b.segment].label;
     const div = M.DIVISIONS[b.division].name;
     let badge;
-    if (r) badge = x.hit ? '<span class="res hit">✓ Hit</span>' : '<span class="res miss">✕ Miss</span>';
+    if (r && x.hit == null) badge = '<span class="res na">= ' + h(NO_WINNER[r.winner]) + '</span>';
+    else if (r) badge = x.hit ? '<span class="res hit">✓ Hit</span>' : '<span class="res miss">✕ Miss</span>';
     else badge = '<span class="res na">' + (b.order === 1 ? 'Main event' : 'Pick: ' + h(short(x.pickName))) + '</span>';
 
     const side = (who) => {
       const f = who === 'a' ? p.A : p.B;
       const prob = who === 'a' ? p.pA : p.pB;
       const won = r && r.winner === who;
-      const lost = r && r.winner !== who;
+      const lost = r && isDecided(r) && r.winner !== who;
       const rank = f.rank === 'C' ? ' · Champion' : f.rank ? ' · #' + f.rank : '';
       const how = won ? '<span class="tag">Won · ' + SHORT_METHOD[r.method] + ' R' + r.round + '</span>' : '';
       return '<div class="side' + (lost ? ' lose' : '') + '"><div class="nm" title="' + h(f.name) + '">' + h(f.name) + '</div>' +
@@ -257,7 +265,7 @@
       model.push(model[i] + (x.hit ? 1 : 0));
       const mh = x.p.market && x.r ? (x.p.marketFav === x.r.winner ? 1 : 0) : 0;
       mkt.push(mkt[i] + mh);
-      exp.push(exp[i] + x.p.pick.p);
+      exp.push(exp[i] + (x.hit == null ? 0 : x.p.pick.p));
     });
 
     const step = n > 10 ? 4 : 2;
@@ -305,8 +313,8 @@
       cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('opacity', 0.6);
       [model, mkt, exp].forEach((arr, k) => { dots[k].setAttribute('cx', X(i)); dots[k].setAttribute('cy', Y(arr[i])); dots[k].setAttribute('opacity', 1); });
       showTip('<b>Fight ' + i + ' · ' + h(short(x.p.A.name)) + ' vs ' + h(short(x.p.B.name)) + '</b><br>' +
-        h(x.winnerName) + ' won by ' + h(SHORT_METHOD[x.r.method]) + (x.r.method === 'DEC' ? '' : ' R' + x.r.round) + '<br>' +
-        'Model picked ' + h(short(x.pickName)) + ' ' + pct(x.p.pick.p) + ' · ' + (x.hit ? '✓' : '✕') +
+        (x.hit == null ? h(x.winnerName) + ' (not graded)' : h(x.winnerName) + ' won by ' + h(SHORT_METHOD[x.r.method]) + (x.r.method === 'DEC' ? '' : ' R' + x.r.round)) + '<br>' +
+        'Model picked ' + h(short(x.pickName)) + ' ' + pct(x.p.pick.p) + ' · ' + (x.hit == null ? '=' : x.hit ? '✓' : '✕') +
         '<div style="margin-top:6px">' +
         '<div class="row"><span>' + sw('var(--s-model)') + 'Model</span><b>' + model[i] + '</b></div>' +
         '<div class="row"><span>' + sw('var(--s-market)') + 'Favourite</span><b>' + mkt[i] + '</b></div>' +
@@ -345,14 +353,14 @@
       if (k != null) el('circle', { cx: X(k), cy, r: 5.5, fill: 'var(--s-market)', stroke: 'var(--card)', 'stroke-width': 2 }, g);
       el('circle', { cx: X(m), cy, r: 5.5, fill: 'var(--s-model)', stroke: 'var(--card)', 'stroke-width': 2 }, g);
       if (D.sc) {
-        el('text', { x: w - 4, y: cy + 5, 'text-anchor': 'end', style: 'font-weight:800;font-size:14px;fill:' + (x.hit ? 'var(--win)' : 'var(--loss)') }, g).textContent = x.hit ? '✓' : '✕';
+        el('text', { x: w - 4, y: cy + 5, 'text-anchor': 'end', style: 'font-weight:800;font-size:14px;fill:' + (x.hit == null ? 'var(--text-3)' : x.hit ? 'var(--win)' : 'var(--loss)') }, g).textContent = x.hit == null ? '=' : x.hit ? '✓' : '✕';
       }
       const gap = k == null ? null : Math.round((m - k) * 100);
       const show = (ev) => showTip('<b>' + h(x.pickName) + '</b> over ' + h(x.p.pick.who === 'a' ? x.p.B.name : x.p.A.name) +
         '<div style="margin-top:6px"><div class="row"><span>' + sw('var(--s-model)') + 'Model</span><b>' + pct(m) + '</b></div>' +
         '<div class="row"><span>' + sw('var(--s-market)') + 'Market</span><b>' + (k == null ? 'no line' : pct(k)) + '</b></div>' +
         (gap != null ? '<div class="row"><span>Gap</span><b>' + (gap > 0 ? '+' : '') + gap + 'pp</b></div>' : '') + '</div>' +
-        (x.r ? '<div style="margin-top:6px">' + (x.hit ? '✓ ' : '✕ ') + h(x.winnerName) + ' won</div>' : ''), ev.clientX, ev.clientY);
+        (x.r ? '<div style="margin-top:6px">' + (x.hit == null ? '= ' + h(x.winnerName) : (x.hit ? '✓ ' : '✕ ') + h(x.winnerName) + ' won') + '</div>' : ''), ev.clientX, ev.clientY);
       g.addEventListener('pointermove', show);
       g.addEventListener('pointerdown', show);
       g.addEventListener('pointerleave', hideTip);

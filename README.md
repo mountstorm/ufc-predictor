@@ -6,10 +6,10 @@ Predictions for two cards, built only from the fighters' recorded results and me
 
 | Event | Date | Venue | Bouts modelled |
 |---|---|---|---|
-| **UFC 334: Gane vs. Hokit** | Sat Nov 14, 2026 | Madison Square Garden, New York | 12 |
+| **UFC 334: Gane vs. Hokit** | Sat Nov 14, 2026 | Madison Square Garden, New York | 12 (graded: 8/11, 1 draw) |
 | **UFC Fight Night: Cortes-Acosta vs. Walker** (UFC Vegas 124) | Sat Nov 7, 2026 | Meta APEX, Las Vegas | 13 (graded: 8/13) |
 
-Fighter data and picks as of **Nov 5, 2026**. Vegas 124 results added Nov 12, 2026. See "Card status" below for card changes.
+Fighter data and picks as of **Nov 5, 2026**. Vegas 124 results added Nov 12, 2026; UFC 334 results added Nov 28, 2026. The picks were not re-run after either event. See [How well the model did](#how-well-the-model-did-both-cards) for the combined grade and "Card status" for card changes.
 
 ---
 
@@ -106,34 +106,55 @@ The tests check that swapping the red and blue corners mirrors the probability e
 
 ## Picks as shipped (pure-stats model, market blend 0%)
 
-### UFC 334: Gane vs. Hokit (Nov 14)
+### UFC 334: Gane vs. Hokit (Nov 14) - graded
+
+Listed in the order the fights actually ran. Picks are unchanged from the Nov 5 data.
 
 **Main Card (9 PM ET)**
 
-| Bout | Pick | Model | Market | Method | Finish | Data |
+| Bout | Pick | Model | Market | Method | Result | |
 |---|---|---|---|---|---|---|
-| Ciryl Gane vs Josh Hokit (HW title) | Ciryl Gane | 63% | 68% | KO/TKO R2 | 69% | medium |
-| Kayla Harrison vs Amanda Nunes (WBW title) | Kayla Harrison | 66% | 63% | Decision | 58% | medium |
-| Caio Borralho vs Yousri Belgaroui | Caio Borralho | 76% | 53% | Decision | 54% | medium |
-| Uroš Medić vs Kevin Holland | Uroš Medić | 69% | 60% | KO/TKO R2 | 67% | medium |
-| Bilal Hasan vs Luis Gurule | Bilal Hasan | 76% | 87% | Decision | 42% | medium |
+| Ciryl Gane vs Josh Hokit (HW title) | Ciryl Gane | 63% | 68% | KO/TKO R2 | Gane, UD (48-47 ×3) | ✅ |
+| Kayla Harrison vs Amanda Nunes (WBW title) | Kayla Harrison | 66% | 63% | Decision | Harrison, RNC R4 1:29 | ✅ |
+| Caio Borralho vs Yousri Belgaroui | Caio Borralho | 76% | 53% | Decision | Borralho, UD (30-27 ×3) | ✅ |
+| Uroš Medić vs Kevin Holland | Uroš Medić | 69% | 60% | KO/TKO R2 | Majority draw (29-27, 28-28, 28-28; Medić docked a point in R2) | ➖ |
+| Bilal Hasan vs Luis Gurule | Bilal Hasan | 76% | 87% | Decision | Gurule, SD (29-28, 29-28, 28-29) | ❌ |
 
 **Prelims (7 PM ET)**
 
-| Bout | Pick | Model | Market | Method | Finish | Data |
+| Bout | Pick | Model | Market | Method | Result | |
 |---|---|---|---|---|---|---|
-| Stephen Thompson vs Charles Radtke | Charles Radtke | 54% | 46% | Decision | 44% | medium |
-| Drew Dober vs Chris Duncan | Chris Duncan | 52% | 61% | Decision | 55% | low |
-| Jim Miller vs Terrance McKinney | Terrance McKinney | 53% | 66% | KO/TKO R2 | 67% | medium |
-| Donte Johnson vs César Almeida | Donte Johnson | 84% | - | KO/TKO R2 | 59% | medium |
+| Stephen Thompson vs Charles Radtke | Charles Radtke | 54% | 46% | Decision | Thompson, TKO R3 2:54 (spinning wheel kick) | ❌ |
+| Drew Dober vs Chris Duncan | Chris Duncan | 52% | 61% | Decision | Duncan, UD (30-27, 30-27, 29-28) | ✅ |
+| Jim Miller vs Terrance McKinney | Terrance McKinney | 53% | 66% | KO/TKO R2 | McKinney, TKO R1 1:53 (missed weight, 160.2 lb) | ✅ |
+| Donte Johnson vs César Almeida | Donte Johnson | 84% | - | KO/TKO R2 | Almeida, TKO R1 3:20 | ❌ |
 
 **Early Prelims (5 PM ET)**
 
-| Bout | Pick | Model | Market | Method | Finish | Data |
+| Bout | Pick | Model | Market | Method | Result | |
 |---|---|---|---|---|---|---|
-| Macy Chiasson vs Bia Mesquita | Bia Mesquita | 72% | 65% | Decision | 36% | medium |
-| Jared Gordon vs Melquizael Costa | Melquizael Costa | 53% | - | Decision | 48% | low |
-| Evan Elder vs Samuel Sanches | Evan Elder | 58% | - | Decision | 48% | low |
+| Jared Gordon vs Melquizael Costa | Melquizael Costa | 53% | - | Decision | Costa, UD (29-28 ×3) | ✅ |
+| Macy Chiasson vs Bia Mesquita | Bia Mesquita | 72% | 65% | Decision | Mesquita, RNC R1 3:23 | ✅ |
+| Juan Díaz vs Alateng Heili | *not modelled* | - | - | - | Díaz, UD (30-27 ×3) | - |
+| Evan Elder vs Samuel Sanches | Evan Elder | 58% | - | Decision | Elder, UD (30-26 ×3) | ✅ |
+
+**Scorecard**
+
+| | Model | Betting favourite |
+|---|---|---|
+| Winners (draw not counted) | **8 / 11** (73%) | 7 / 8 (88%) |
+| Winners on the 8 fights that had a line | 6 / 8 | 7 / 8 |
+| Brier score, fights with a line (lower is better) | **0.214** | 0.228 |
+| Brier score, all 11 decided fights | 0.257 | - |
+| Method (KO / Sub / Dec) right | 5 / 11 | - |
+| Main card / Prelims / Early prelims | 3 / 4, 2 / 4, 3 / 3 | - |
+
+- **More winners than expected.** The pick probabilities on the 11 decided fights added up to 7.1 expected wins, and the model got 8.
+- **The market picked more winners, but the model's probabilities were better.** The favourite missed only Hasan. The model and the market disagreed on one fight, Thompson vs Radtke, and the market was right. On the 8 fights with a line, the model still had the lower Brier score (0.214 vs 0.228) and log loss (0.62 vs 0.69). It was more confident than the market on two winners, Borralho (76% vs 53%) and Mesquita (72% vs 65%), and less confident than the market on Hasan (76% vs 87%), who lost.
+- **The most confident pick was the worst miss.** The model gave Donte Johnson 84% against César Almeida, a late replacement who had been knocked out in his previous fight. Almeida won by TKO in round 1. There was no market line to check that pick against. On its own, that fight pushes the full-card Brier score from 0.212 to 0.257, which is worse than a coin flip (0.25).
+- **The draw is not counted as right or wrong.** The model had Medić at 69% to win, most likely by KO, and the fight went the distance and ended level. The scorecard skips draws, so this bout has no effect on the numbers above.
+- **Method calls were mixed.** The model expected 6.5 finishes and there were 5. It called KO/TKO in round 2 for both Gane and Medić, and both went to the judges. It picked decisions for Harrison and Mesquita, and both won by submission.
+- **Weight misses were not in the data.** McKinney missed weight by 4.2 lb and Johnson vs Almeida was moved to a 190 lb catchweight. Both happened after the Nov 5 data freeze, and the model has no input for either.
 
 ### UFC Fight Night: Cortes-Acosta vs. Walker (Nov 7) - graded
 
@@ -177,19 +198,60 @@ Listed in the order the fights actually ran. Picks are unchanged from the Nov 5 
 - **Where the model went wrong was predicting decisions.** Smith, Milošević and Souza all won as picked, but by KO/TKO instead of decision.
 - A Brier score of 0.241 is only a little better than a coin flip (0.25). That is expected with 12 of 13 bouts on low or medium data, where the model shrinks its picks toward 50/50.
 
-**Reading these:**
+## How well the model did (both cards)
+
+24 decided fights over two cards (Vegas 124 and UFC 334). The draw (Medić vs Holland) and the two fights that weren't modelled are left out. 20 of the 24 had a betting line.
+
+| | Model | Betting favourite | Coin flip |
+|---|---|---|---|
+| Winners, all 24 fights | **16 / 24** (67%) | - | 12 / 24 |
+| Winners, the 20 fights with a line | 13 / 20 (65%) | **15 / 20** (75%) | 10 / 20 |
+| Brier score, the 20 fights with a line | 0.237 | **0.225** | 0.250 |
+| Log loss, the 20 fights with a line | 0.669 | **0.657** | 0.693 |
+| Brier score, all 24 fights | 0.248 | - | 0.250 |
+| Method (KO / Sub / Dec) right | 10 / 24 | - | - |
+| Picks where model and favourite differed | 0 / 2 | **2 / 2** | - |
+
+Picks were expected to land 14.7 times; they landed 16 times.
+
+**Calibration** (how often picks won, grouped by how confident the model was):
+
+| Model confidence | Picks | Average confidence | Won |
+|---|---|---|---|
+| 50-59% | 13 | 54% | 9 (69%) |
+| 60-69% | 6 | 65% | 4 (67%) |
+| 70%+ | 5 | 76% | 3 (60%) |
+
+**Is it bad?**
+
+The model is not bad, but it is not better than the betting market. It is better than a coin flip at picking winners. It is a little behind the market on every measure across the two cards, apart from UFC 334 taken alone.
+
+- **Picking winners: decent.** 16 of 24 is a 67% hit rate. Simply taking the betting favourite was right 75% of the time on the fights that had a line. The model went against the favourite twice, Elekana and Radtke, and was wrong both times.
+- **As a probability model: barely better than 50/50 so far.** A Brier score of 0.248 across all 24 fights is close to the coin-flip score of 0.25. Part of that is by design: most fights were rated medium or low data, so the model pulls their picks toward 50%. The rest comes from a few confident misses: Johnson (84%), Hasan (76%) and Nakamura (69%).
+- **Confidence did not track accuracy.** The 70%+ picks won less often (3 of 5) than the 50-59% picks (9 of 13). The model's coin-flip-level picks did better than their probabilities said, and its confident picks did worse.
+- **Method calls are weak.** It got the winner and the method right 10 times in 24. In both cards it called "decision" for fights that ended in finishes, and in UFC 334 it also called finishes for fights that went the distance.
+- **Where it helped:** when it had solid data and disagreed with the market on *how likely* a win was, it was more often on the right side. Borralho (76% vs 53%), Mesquita (72% vs 65%) and Suarez (70% vs 63%) all won, and it was less sure than the market about Hasan and Nakamura, who both lost. That is why UFC 334 alone came out ahead of the market on Brier score.
+
+**How far to trust this:** 24 fights is a very small sample. With that many fights, a 67% hit rate is consistent with a true rate anywhere from about 48% to 86%. Nothing here shows the model is better or worse than the market. Two cards cannot separate that from luck.
+
+**Known gaps the results point to:**
+- No input for late replacements beyond the short-notice flag, and no input for weight misses or catchweights. These were the conditions for both Johnson vs Almeida and Miller vs McKinney.
+- No sanity check when there is no betting line. Three of the four unlined picks hit, but the one miss was the model's most confident pick.
+- Method calls missed in both directions. Five picks predicted to win by decision won by finish instead (Smith, Milošević, Souza, Harrison and Mesquita). Two predicted finishes went the distance (Gane and Medić).
+
+**Reading the picks:**
 - On "low" data rows, a pick near 50% means "not enough verified information." It is not a confident call.
-- Where the model and the market disagree on those rows (e.g. Ko vs. Turman), trust the market more, or raise the market blend in settings.
-- The biggest disagreements on fights with solid data are **Borralho** (model 76% vs market 53%) and **Medić** (69% vs 60%). Both come from ranking/competition level and recent form.
+- Where the model and the market disagree on those rows, trust the market more, or raise the market blend in settings. Both times the model has gone against the favourite so far, the favourite won.
 
 ## Card status
 
-**UFC 334** (as of Nov 5; card not yet fought)
-- Johnson vs. Susurkaev: Susurkaev withdrew. **César Almeida** steps in.
+**UFC 334** (final, Nov 14)
+- Johnson vs. Susurkaev: Susurkaev withdrew. **César Almeida** stepped in, at a 190 lb catchweight.
 - Sadykhov vs. Nascimento: **cancelled.**
-- Yañez vs. Díaz: **cancelled.** Yañez withdrew; no replacement announced.
+- Yañez vs. Díaz: Yañez withdrew. **Alateng Heili** replaced him after the Nov 5 data freeze. The fight went ahead at 136.4 lb after Díaz missed weight, and it is **not modelled**.
+- McKinney missed weight (160.2 lb). Miller vs. McKinney went ahead at catchweight.
 - Elder vs. Sanches and Gordon vs. Costa were added Oct 27.
-- The prelim / early-prelim split is provisional.
+- Final running order on the early prelims: Gordon vs. Costa, Chiasson vs. Mesquita, Díaz vs. Heili, Elder vs. Sanches.
 
 **Vegas 124** (final, Nov 7)
 - Bonfim vs. Brady main event scrapped (Brady withdrew with a knee infection). **Cortes-Acosta vs. Walker** was elevated on short notice.
