@@ -15,6 +15,68 @@
 
   const EVENTS = [
     {
+      id: 'riyadh1205',
+      name: 'UFC Fight Night: Adesanya vs. Magomedov',
+      short: 'UFC Riyadh',
+      date: '2026-12-05',
+      venue: 'anb Arena, Riyadh, Saudi Arabia',
+      broadcast: 'Paramount+',
+      dataAsOf: '2026-11-29',
+      segments: {
+        main: { label: 'Main Card', time: '1:00 PM ET' },
+        prelims: { label: 'Prelims', time: '10:00 AM ET' }
+      },
+      orderNote: 'Order as listed on UFC.com and Wikipedia on Nov 29. Running order inside each segment can still change. Odds are the midpoint of the range across nine books on BestFightOdds (Nov 29).',
+      changes: [
+        'Originally reported for Nov 28; moved to Dec 5 for undisclosed reasons.',
+        'Machado Garry vs. Amosov (five rounds) and Riley vs. Gabriel Santos moved here from UFC 335 (Dec 12).',
+        'Reported but not on the UFC.com card: Anvarbek Daniyalbekov vs. Robert Bryczek (middleweight). Not modelled.',
+        'Satybaldiev vs. Gnizditskiy: UFC.com\'s line has Gnizditskiy as the favourite; every book on BestFightOdds has Satybaldiev. The BestFightOdds line is used.'
+      ],
+      bouts: [
+        { id: 'adesanya-magomedov', a: 'adesanya', b: 'smagomedov', division: 'MW', rounds: 5, segment: 'main', order: 1,
+          odds: { a: -161, b: 135, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'garry-amosov', a: 'garry', b: 'amosov', division: 'WW', rounds: 5, segment: 'main', order: 2,
+          odds: { a: -179, b: 147, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'chokheli-dulatov', a: 'chokheli', b: 'dulatov', division: 'WW', rounds: 3, segment: 'main', order: 3,
+          odds: { a: 152, b: -181, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'spivac-pinto', a: 'spivac', b: 'mpinto', division: 'HW', rounds: 3, segment: 'main', order: 4,
+          odds: { a: 250, b: -323, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'santos-abdullaev', a: 'msantos', b: 'abdullaev', division: 'LW', rounds: 3, segment: 'main', order: 5,
+          odds: { a: 255, b: -312, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'tuchalov-cutelaba', a: 'tuchalov', b: 'cutelaba', division: 'LHW', rounds: 3, segment: 'main', order: 6,
+          odds: { a: -181, b: 151, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+
+        { id: 'riley-santos', a: 'riley', b: 'gsantos', division: 'FW', rounds: 3, segment: 'prelims', order: 7,
+          odds: { a: -139, b: 114, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'silva-filho', a: 'bsilva', b: 'jfilho', division: 'FLW', rounds: 3, segment: 'prelims', order: 8,
+          odds: { a: 114, b: -136, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'satybaldiev-gnizditskiy', a: 'satybaldiev', b: 'gnizditskiy', division: 'LHW', rounds: 3, segment: 'prelims', order: 9,
+          odds: { a: -134, b: 114, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' }, note: 'UFC.com line disagrees (Gnizditskiy -125)' },
+        { id: 'tulio-park', a: 'tulio', b: 'jypark', division: 'MW', rounds: 3, segment: 'prelims', order: 10,
+          odds: { a: -180, b: 148, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'andrusca-osmanli', a: 'andrusca', b: 'osmanli', division: 'BW', rounds: 3, segment: 'prelims', order: 11,
+          odds: { a: -147, b: 119, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'rodrigues-duclos', a: 'mrodrigues', b: 'duclos', division: 'MW', rounds: 3, segment: 'prelims', order: 12,
+          odds: { a: 113, b: -134, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'hussein-sosa', a: 'hussein', b: 'hsosa', division: 'BW', rounds: 3, segment: 'prelims', order: 13,
+          odds: { a: -174, b: 150, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } },
+        { id: 'rebecki-brener', a: 'rebecki', b: 'brener', division: 'LW', rounds: 3, segment: 'prelims', order: 14,
+          odds: { a: -142, b: 114, src: 'BestFightOdds, midpoint of 9 books', asOf: '2026-11-29' } }
+      ],
+      sources: [
+        ['UFC.com - event page', 'https://www.ufc.com/event/ufc-fight-night-december-05-2026'],
+        ['Wikipedia - UFC Fight Night: Adesanya vs. Magomedov', 'https://en.wikipedia.org/wiki/UFC_Fight_Night:_Adesanya_vs._Magomedov'],
+        ['BestFightOdds - UFC Saudi Arabia', 'https://www.bestfightodds.com/events/ufc-saudi-arabia-4453'],
+        ['UFC.com - rankings (Nov 21 / 24)', 'https://www.ufc.com/rankings'],
+        ['Sherdog - Ion Cuțelaba', 'http://www.sherdog.com/fighter/index?id=101427'],
+        ['Boxing News - Abdullaev UFC debut', 'https://boxingnews.com/news/abdullaev-ufc-debut-white-greatest-talent/'],
+        ['AgentMMA - UFC signs Ivan Gnizditskiy', 'https://agentmma.com/news/91497-ufc-signs-unbeaten-former-one-standout-ivan-gnizditskiy'],
+        ['MMA Sucka - Rodrigues KOs Holmes (DWCS)', 'https://mmasucka.com/news/modestino-rodrigues-makes-short-work-brandon-holmes-dwcs-90/'],
+        ['Cageside Press - Dulatov out of UFC Abu Dhabi', 'https://cagesidepress.com/2026/07/25/islam-dulatov-off-ufc-abu-dhabi-due-to-illness-reportedly-hospitalized/']
+      ]
+    },
+    {
       id: 'ufc334',
       name: 'UFC 334: Gane vs. Hokit',
       short: 'UFC 334',

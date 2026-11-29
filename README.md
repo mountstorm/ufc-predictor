@@ -1,15 +1,16 @@
-# Fight Card Predictor: UFC 334 and UFC Fight Night (Vegas 124)
+# Fight Card Predictor: UFC Riyadh, UFC 334 and UFC Vegas 124
 
 **Live: [fight-card-predictor.vercel.app](https://fight-card-predictor.vercel.app)**
 
-Predictions for two cards, built only from the fighters' recorded results and measurables. Each card is broken down by segment (main card, prelims, early prelims) and each fight by angle.
+Predictions for three cards, built only from the fighters' recorded results and measurables. Each card is broken down by segment (main card, prelims, early prelims) and each fight by angle.
 
 | Event | Date | Venue | Bouts modelled |
 |---|---|---|---|
+| **UFC Fight Night: Adesanya vs. Magomedov** (UFC Riyadh) | Sat Dec 5, 2026 | anb Arena, Riyadh | 14 (upcoming) |
 | **UFC 334: Gane vs. Hokit** | Sat Nov 14, 2026 | Madison Square Garden, New York | 12 (graded: 8/11, 1 draw) |
 | **UFC Fight Night: Cortes-Acosta vs. Walker** (UFC Vegas 124) | Sat Nov 7, 2026 | Meta APEX, Las Vegas | 13 (graded: 8/13) |
 
-Fighter data and picks as of **Nov 5, 2026**. Vegas 124 results added Nov 12, 2026; UFC 334 results added Nov 28, 2026. The picks were not re-run after either event. See [How well the model did](#how-well-the-model-did-both-cards) for the combined grade and "Card status" for card changes.
+UFC 334 and Vegas 124 fighter data and picks are as of **Nov 5, 2026**. Vegas 124 results were added Nov 12, 2026 and UFC 334 results Nov 28, 2026; the picks were not re-run after either event. UFC Riyadh data and odds are as of **Nov 29, 2026**. See [How well the model did](#how-well-the-model-did-both-cards) for the combined grade and "Card status" for card changes.
 
 ---
 
@@ -29,6 +30,7 @@ python3 -m http.server 8080   # then visit http://localhost:8080
 
 # 2. Command line
 node cli.js                          # list events
+node cli.js riyadh1205               # full UFC Riyadh card (Dec 5)
 node cli.js ufc334                   # full UFC 334 card
 node cli.js ufc334 main --angles     # main card with the per-angle breakdown
 node cli.js vegas124 prelims         # Fight Night prelims
@@ -105,6 +107,41 @@ Five-round fights get a 12% boost to finishes. Finishes are spread across rounds
 The tests check that swapping the red and blue corners mirrors the probability exactly, so corner order has no effect.
 
 ## Picks as shipped (pure-stats model, market blend 0%)
+
+### UFC Fight Night: Adesanya vs. Magomedov (Dec 5) - upcoming
+
+Data and odds as of Nov 29. "Market" is the no-vig chance for the model's pick, from the midpoint of nine books on BestFightOdds.
+
+**Main Card (1 PM ET)**
+
+| Bout | Pick | Model | Market | Method | Finish | Data |
+|---|---|---|---|---|---|---|
+| Israel Adesanya vs Shara Magomedov (5 rds) | Shara Magomedov | 71% | 41% | KO/TKO R2 | 64% | high |
+| Ian Machado Garry vs Yaroslav Amosov (5 rds) | Ian Machado Garry | 63% | 61% | Decision | 49% | medium |
+| Levan Chokheli vs Islam Dulatov | Islam Dulatov | 62% | 62% | KO/TKO R2 | 64% | medium |
+| Serghei Spivac vs Mário Pinto | Mário Pinto | 74% | 73% | KO/TKO R2 | 65% | medium |
+| Mairon Santos vs Akbar Abdullaev | Mairon Santos | 65% | 27% | Decision | 48% | low |
+| Magomed Tuchalov vs Ion Cuțelaba | Magomed Tuchalov | 70% | 62% | KO/TKO R2 | 70% | medium |
+
+**Prelims (10 AM ET)**
+
+| Bout | Pick | Model | Market | Method | Finish | Data |
+|---|---|---|---|---|---|---|
+| Luke Riley vs Gabriel Santos | Luke Riley | 79% | 55% | KO/TKO R2 | 54% | medium |
+| Bruno Silva vs Jafel Filho | Jafel Filho | 71% | 55% | Decision | 57% | medium |
+| Uran Satybaldiev vs Ivan Gnizditskiy | Uran Satybaldiev | 53% | 55% | KO/TKO R2 | 61% | low |
+| Marco Tulio vs JunYong Park | Marco Tulio | 52% | 61% | KO/TKO R2 | 57% | medium |
+| Pavel Andrusca vs Mahammadali Osmanli | Pavel Andrusca | 65% | 57% | Decision | 55% | low |
+| Modestino Rodrigues vs Matthieu Duclos | Modestino Rodrigues | 54% | 45% | Decision | 58% | low |
+| Abdul Hussein vs Hecher Sosa | Abdul Hussein | 52% | 61% | Decision | 55% | medium |
+| Mateusz Rębecki vs Elves Brener | Elves Brener | 61% | 44% | Submission R2 | 63% | medium |
+
+**Before you read too much into these:**
+- **The model disagrees with the market on four picks:** Magomedov, Mairon Santos, Rodrigues and Brener. Both times it has gone against the favourite so far (Elekana, Radtke), it was wrong.
+- **The biggest gap is Mairon Santos (65% vs 27%), and it mostly reflects missing data.** Abdullaev is making his UFC debut. He is reported at 14-0, all finishes, but the only fight with verified details is his 19-second Contender Series knockout, and his height, reach and method split are unknown. The model discounts non-UFC wins and has little else to go on for him, so treat this pick as low confidence.
+- **Magomedov at 71% (market 41%)** comes from Adesanya's four straight losses (three by stoppage) and his age (37 vs 32). Both are real signals. The market is pricing in Adesanya's skill and five-round experience, which the model does not capture.
+- **Riley at 79% (market 55%)** comes mostly from Gabriel Santos's 22-month layoff and Riley's unbeaten record. The model has no way to judge how much a layoff actually costs a particular fighter.
+- **Six fighters have thin profiles:** Abdullaev, Gnizditskiy and Rodrigues (debuts), plus Osmanli, Andrusca and Tuchalov. UFCStats was unreachable, so stance is unknown for nearly everyone and many records rest on UFC.com alone.
 
 ### UFC 334: Gane vs. Hokit (Nov 14) - graded
 
@@ -245,6 +282,12 @@ The model is not bad, but it is not better than the betting market. It is better
 
 ## Card status
 
+**UFC Riyadh** (as of Nov 29; card not yet fought)
+- First reported for Nov 28, then moved to Dec 5.
+- Machado Garry vs. Amosov (five rounds) and Riley vs. Gabriel Santos moved here from UFC 335.
+- Daniyalbekov vs. Bryczek has been reported but is not on the UFC.com card, so it is **not modelled**.
+- The running order inside each segment can still change.
+
 **UFC 334** (final, Nov 14)
 - Johnson vs. Susurkaev: Susurkaev withdrew. **César Almeida** stepped in, at a 190 lb catchweight.
 - Sadykhov vs. Nascimento: **cancelled.**
@@ -276,6 +319,10 @@ The model is not bad, but it is not better than the betting market. It is better
 - Petroski: whether his loss to Brundage was a TKO or a no contest
 - Grant: 16-8 vs. 18-8
 - Cortes-Acosta's ranking: #6 to #10 depending on the outlet
+- UFC Riyadh: the UFC.com record blocks label several losses as wins (Adesanya, Bruno Silva, Jafel Filho, Osmanli). The bios and Wikipedia were used instead.
+- Abdullaev 14-0 vs. 16-0, Gnizditskiy 7-0 vs. 5-0, and Rodrigues 8-1; UFC.com lists all three as 1-0 or 0-0.
+- Tuchalov 7-0 (UFC.com) vs. 6-0 (Sherdog); Amosov 29-1 vs. 30-1
+- Satybaldiev vs. Gnizditskiy: UFC.com's odds have Gnizditskiy as the favourite, while every book on BestFightOdds has Satybaldiev. The BestFightOdds line is used.
 
 Each one is noted in that fighter's `notes`.
 
@@ -286,7 +333,7 @@ Each one is noted in that fighter's `notes`.
   1. Add the new fighter to `data/fighters.js`. Copy an existing entry; `null` is fine for anything unknown.
   2. Change the bout's `a` or `b` id.
 - **Results:** use the **Enter result** box on each fight card, or add `result: { winner: 'a', method: 'KO', round: 2 }` to the bout.
-- **Another event:** add a new object to the `EVENTS` array, for example the Nov 21 Fight Night, Procházka vs. Stirling.
+- **Another event:** add a new object to the `EVENTS` array (the newest card goes first).
 - After editing, run `npm test`. The data-integrity tests catch typos such as:
   - unknown fighter ids
   - method counts that don't add up to the record
